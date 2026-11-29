@@ -9,7 +9,7 @@ Written in plain Java, no ads, no accounts, works offline.
 [![Build](https://github.com/quesdayita-lang/feibi-mark/actions/workflows/android.yml/badge.svg)](https://github.com/quesdayita-lang/feibi-mark/actions/workflows/android.yml)
 [![Release](https://img.shields.io/github/v/release/quesdayita-lang/feibi-mark?color=8C3B2E)](https://github.com/quesdayita-lang/feibi-mark/releases/latest)
 
-**[Download APK v1.13](https://github.com/quesdayita-lang/feibi-mark/releases/latest)** · Android 10+ · free, no ads
+**[Download APK v1.14](https://github.com/quesdayita-lang/feibi-mark/releases/latest)** · Android 10+ · free, no ads
 
 ![Camera](docs/screenshots/camera.png)
 
