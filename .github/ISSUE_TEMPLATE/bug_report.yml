@@ -12,8 +12,8 @@ body:
     id: app-version
     attributes:
       label: App 版本
-      description: 设置 → 系统 → 关于 里的版本号，例如 1.13 (16)
-      placeholder: 1.13 (16)
+      description: 设置 → 系统 → 关于 里的版本号，例如 1.14 (17)
+      placeholder: 1.14 (17)
     validations:
       required: true
 
