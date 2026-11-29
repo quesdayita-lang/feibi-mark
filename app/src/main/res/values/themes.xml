@@ -1,0 +1,32 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.巡查相机" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+		<item name="android:statusBarColor">@color/cam_ink</item>
+    </style>
+    <style name="Theme.巡查相机" parent="Base.Theme.巡查相机" />
+
+    <!-- 相机页：状态栏与顶栏同色；底部操作区纯黑，导航栏同步 -->
+    <style name="Theme.巡查相机.Camera" parent="Theme.AppCompat.NoActionBar">
+        <!-- 冷启动第一帧就是墨色，避免白屏闪一下 -->
+        <item name="android:windowBackground">@color/cam_bg</item>
+        <item name="android:colorBackground">@color/cam_bg</item>
+        <item name="android:statusBarColor">@color/cam_top_bar</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+    <!-- 档案页的弹窗：墨底 + 奶油字 + 琥珀强调，替换系统默认的白底对话框 -->
+    <style name="Theme.Album.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_album_dialog</item>
+        <item name="android:colorBackground">#14141A</item>
+        <item name="android:colorAccent">#D99B3C</item>
+        <item name="android:textColorPrimary">#F3EDE1</item>
+        <item name="android:textColorSecondary">#9A968B</item>
+        <item name="android:editTextColor">#F3EDE1</item>
+        <item name="android:textColorHint">#809A968B</item>
+        <item name="android:windowIsFloating">true</item>
+    </style>
+</resources>

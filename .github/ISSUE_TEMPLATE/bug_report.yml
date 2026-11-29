@@ -1,0 +1,74 @@
+name: Bug 报告
+description: 拍摄、水印、相册等功能异常
+labels: [ bug ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。信息越完整，定位越快。
+        如果是**安全问题**，请不要在这里提交，见 [SECURITY.md](../blob/main/SECURITY.md)。
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App 版本
+      description: 设置 → 系统 → 关于 里的版本号，例如 1.13 (16)
+      placeholder: 1.13 (16)
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 机型与系统
+      placeholder: 小米 13 / Android 14
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开 App 开始，一步一步写
+      placeholder: |
+        1. 打开 App
+        2. 水印设置选「工程记录」
+        3. 点快门
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图（可选）
+      description: |
+        `adb logcat -d -v brief | grep -i filecamera` 的输出，或崩溃堆栈。
+        截图请把地址、坐标、单位等信息处理掉。
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过现有 Issue，没有重复
+          required: true
+        - label: 我使用的是最新版本
+          required: false

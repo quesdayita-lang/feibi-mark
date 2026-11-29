@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 页面进入：轻微的淡入，不做位移，相机页切换时不打断取景感 -->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="160"
+    android:fromAlpha="0.0"
+    android:toAlpha="1.0" />

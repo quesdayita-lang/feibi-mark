@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 当前倍率：墨块反白，像在纸上盖了一枚实心方章（四角留一点圆，跟纸边呼应） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/cam_paper_ink" />
+    <corners android:radius="4dp" />
+</shape>

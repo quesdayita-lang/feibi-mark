@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部控制区：整块奶油纸，直角。上沿另有一层撕纸边（bg_tear_paper）压在画面上 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/cam_paper" />
+</shape>

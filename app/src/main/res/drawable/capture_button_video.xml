@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 录像待机快门：砖红外环 + 墨色实心圆（和拍照的红圆形成区分） -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@android:color/transparent" />
+                    <stroke
+                        android:width="2dp"
+                        android:color="@color/cam_red_bright" />
+                </shape>
+            </item>
+            <item
+                android:bottom="9dp"
+                android:left="9dp"
+                android:right="9dp"
+                android:top="9dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/cam_paper_ink" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@android:color/transparent" />
+                    <stroke
+                        android:width="2dp"
+                        android:color="@color/cam_red" />
+                </shape>
+            </item>
+            <item
+                android:bottom="9dp"
+                android:left="9dp"
+                android:right="9dp"
+                android:top="9dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/cam_paper_ink" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

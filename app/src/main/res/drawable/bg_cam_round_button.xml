@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 画面上的印章式小方块：半透明墨底 + 奶油细描边，直角微圆 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#D91A1A1F" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/cam_amber" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#99101013" />
+            <stroke
+                android:width="1dp"
+                android:color="#59EDE3D0" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+</selector>

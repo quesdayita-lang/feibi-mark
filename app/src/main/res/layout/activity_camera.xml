@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  相机页 · 铅印海报版式
+  ┌ 顶栏：墨底 + 粗体刊名 + 等宽小字编号
+  ├ 取景：铺满，右上角竖排小印章（网格 / 水平），右下角横排变焦三档
+  └ 底部：一张奶油纸压在画面上（锯齿撕边），纸上印着模式标签与快门
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cam_bg"
+    android:orientation="vertical">
+
+    <!-- ============ 顶栏 ============ -->
+    <include layout="@layout/camera_top_bar" />
+
+    <!-- ============ 取景区域 ============ -->
+    <RelativeLayout
+        android:id="@+id/previewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <TextureView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.filecamera.apk.GuideOverlayView
+            android:id="@+id/guideOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:id="@+id/watermarkContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/zoomButton"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="86dp"
+            android:background="@drawable/bg_cam_round_button"
+            android:contentDescription="变焦倍数"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.02"
+            android:text="1x"
+            android:textColor="@color/cam_accent"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- 录像计时 -->
+        <TextView
+            android:id="@+id/recordingTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_centerHorizontal="true"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_cam_timer"
+            android:drawableStart="@drawable/ic_rec_dot"
+            android:drawablePadding="7dp"
+            android:fontFamily="monospace"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.12"
+            android:text="REC 00:00"
+            android:textColor="#FFF3EDE1"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <!-- 右侧辅助开关：两枚方章 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="12dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/gridButton"
+                android:layout_width="46dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_cam_round_button"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.08"
+                android:text="网格"
+                android:textColor="@color/cam_text_primary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/levelButton"
+                android:layout_width="46dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_cam_round_button"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.08"
+                android:text="水平"
+                android:textColor="@color/cam_text_primary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 变焦档位：三个正方小纸片，贴在画面右下角（不挡左下角的印记预览） -->
+        <LinearLayout
+            android:id="@+id/zoomPanelHost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="14dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/zoomPanel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/zoomOptionsRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!-- ============ 底部操作区：贴在画面上的一张纸 ============ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/cam_bg"
+        android:orientation="vertical">
+
+        <!-- 撕纸边：锯齿朝上，缺口露出底下的墨色 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:background="@drawable/bg_tear_paper" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_cam_bottom_sheet"
+            android:orientation="vertical"
+            android:paddingBottom="10dp">
+
+            <!-- 模式标签：编号 + 大号压缩字 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_cam_tab_row"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/modeTabPhoto"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_cam_mode_selected"
+                    android:fontFamily="sans-serif-condensed"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.1"
+                    android:text="01  照相"
+                    android:textColor="@color/cam_paper_ink"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/modeTabVideo"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-condensed"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.1"
+                    android:text="02  录像"
+                    android:textColor="@color/cam_paper_sub"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 主控制行：档案 / 快门 / 印记 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="126dp"
+                android:paddingHorizontal="24dp">
+
+                <LinearLayout
+                    android:id="@+id/thumbButton"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_cam_stamp_paper"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="档案"
+                        android:textColor="@color/cam_paper_ink"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.1"
+                        android:text="ALBUM"
+                        android:textColor="#FF6B6350"
+                        android:textSize="7sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/captureButton"
+                    android:layout_width="86dp"
+                    android:layout_height="86dp"
+                    android:layout_centerInParent="true"
+                    android:background="@drawable/capture_button"
+                    android:contentDescription="拍照" />
+
+                <LinearLayout
+                    android:id="@+id/watermarkButton"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_cam_stamp_paper"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/watermarkButtonIcon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:text="印"
+                        android:textColor="@color/cam_accent"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.1"
+                        android:text="MARK"
+                        android:textColor="#FF6B6350"
+                        android:textSize="7sp" />
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

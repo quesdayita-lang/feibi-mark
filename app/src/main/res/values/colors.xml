@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- ================= 设计令牌：铅印海报 / 档案纸 ================= -->
+    <!-- 墨黑：取景框与顶栏底色，略带冷调，像印在纸上的一整块墨 -->
+    <color name="cam_ink">#FF101013</color>
+    <color name="cam_ink_soft">#FF1A1A1F</color>
+    <!-- 奶油纸：底部控制区、设置页卡片，暖白偏黄，模拟旧档案纸 -->
+    <color name="cam_paper">#FFEDE3D0</color>
+    <color name="cam_paper_deep">#FFDFD2B8</color>
+    <!-- 纸上的墨色文字（压一点褐，像油墨） -->
+    <color name="cam_paper_ink">#FF15140F</color>
+    <color name="cam_paper_sub">#FF6B6350</color>
+    <!-- 砖红：海报主色（徽记、快门、REC） -->
+    <color name="cam_red">#FFA8352A</color>
+    <color name="cam_red_bright">#FFC8452F</color>
+    <!-- 琥珀：编号 / 选中态 -->
+    <color name="cam_amber">#FFD99B3C</color>
+
+    <!-- 相机页（旧名保留：代码与既有布局都在用） -->
+    <color name="cam_bg">#FF101013</color>
+    <color name="cam_top_bar">#FF101013</color>
+    <color name="cam_line">#FF2B2B31</color>
+    <!-- 纯黑控制区上的分隔线 -->
+    <color name="cam_black_line">#FF26262B</color>
+    <color name="cam_text_primary">#FFF3EDE1</color>
+    <color name="cam_text_secondary">#FF9A968B</color>
+    <color name="cam_accent">#FFD99B3C</color>
+    <color name="cam_accent_pressed">#FFF0B65A</color>
+    <color name="cam_danger">#FFA8352A</color>
+    <color name="cam_danger_bright">#FFC8452F</color>
+
+    <!-- 导入进度遮罩：与 H5 的 #loadingoverlay 对应 -->
+    <color name="import_scrim">#99000000</color>
+    <color name="import_card_bg">#FFEDE3D0</color>
+    <color name="import_text_primary">#FF15140F</color>
+    <color name="import_text_secondary">#FF6B6350</color>
+    <color name="import_text_muted">#FF8C8574</color>
+    <color name="import_accent">#FFA8352A</color>
+    <color name="import_track">#FFD3C5A8</color>
+</resources>

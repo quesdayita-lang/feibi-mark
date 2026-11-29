@@ -1,0 +1,34 @@
+name: 功能建议
+description: 希望增加或改进某个功能
+labels: [ enhancement ]
+body:
+  - type: textarea
+    id: scene
+    attributes:
+      label: 使用场景
+      description: 谁、在什么情况下、卡在哪一步。先讲场景再讲方案，比直接说「加个按钮」有用得多
+      placeholder: 巡检时经常要连拍十几张同一地点，现在每张都要点一次保存…
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望怎么做
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternative
+    attributes:
+      label: 考虑过的替代方案（可选）
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过现有 Issue，没有重复
+          required: true

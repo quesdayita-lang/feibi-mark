@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置页卡片：奶油纸 + 1dp 墨边，直角微圆（铅印卡片） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/cam_paper" />
+    <stroke
+        android:width="1dp"
+        android:color="#4015140F" />
+    <corners android:radius="3dp" />
+</shape>

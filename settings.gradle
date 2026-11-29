@@ -1,0 +1,31 @@
+// 国内网络建议加 -PcnMirrors 走阿里云镜像（见 docs/BUILD.md）；
+// 默认走 Google / Maven Central，方便 GitHub Actions 与海外环境直接构建。
+pluginManagement {
+    def useMirror = gradle.startParameter.projectProperties.containsKey('cnMirrors')
+    repositories {
+        if (useMirror) {
+            maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+            maven { url 'https://maven.aliyun.com/repository/google' }
+            maven { url 'https://maven.aliyun.com/repository/public' }
+        }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    def useMirror = gradle.startParameter.projectProperties.containsKey('cnMirrors')
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        if (useMirror) {
+            maven { url 'https://maven.aliyun.com/repository/google' }
+            maven { url 'https://maven.aliyun.com/repository/public' }
+        }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "feibi-mark"
+include ':app'
