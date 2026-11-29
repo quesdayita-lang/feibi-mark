@@ -4,7 +4,7 @@
 
 如果发现安全问题（例如导出路径穿越、临时文件泄漏、权限绕过），请**不要**直接开公开 Issue。
 
-- 用 GitHub 的 [Private vulnerability reporting](https://github.com/your-name/feibi-mark/security/advisories/new) 提交
+- 用 GitHub 的 [Private vulnerability reporting](https://github.com/quesdayita-lang/feibi-mark/security/advisories/new) 提交
 - 或在邮件里说明：影响版本、复现步骤、可能的后果
 
 会在 7 天内回复，修复后一起公开致谢（如果你愿意署名）。

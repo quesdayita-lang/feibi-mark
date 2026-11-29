@@ -5,9 +5,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-101013.svg)](./LICENSE)
 [![minSdk](https://img.shields.io/badge/minSdk-29%20(Android%2010)-2C3E50.svg)](#环境要求)
-[![Build](https://github.com/your-name/feibi-mark/actions/workflows/android.yml/badge.svg)](https://github.com/your-name/feibi-mark/actions/workflows/android.yml)
+[![Build](https://github.com/quesdayita-lang/feibi-mark/actions/workflows/android.yml/badge.svg)](https://github.com/quesdayita-lang/feibi-mark/actions/workflows/android.yml)
 
-> 仓库地址里的 `your-name` 请替换成你的 GitHub 用户名。
 
 ![相机页](docs/screenshots/camera.png)
 
@@ -85,7 +84,7 @@
 ## 构建
 
 ```bash
-git clone https://github.com/your-name/feibi-mark.git
+git clone https://github.com/quesdayita-lang/feibi-mark.git
 cd feibi-mark
 ./gradlew assembleDebug
 ```

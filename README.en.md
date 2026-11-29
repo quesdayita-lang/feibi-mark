@@ -6,9 +6,8 @@ Written in plain Java, no ads, no accounts, works offline.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-101013.svg)](./LICENSE)
 [![minSdk](https://img.shields.io/badge/minSdk-29%20(Android%2010)-2C3E50.svg)](#requirements)
-[![Build](https://github.com/your-name/feibi-mark/actions/workflows/android.yml/badge.svg)](https://github.com/your-name/feibi-mark/actions/workflows/android.yml)
+[![Build](https://github.com/quesdayita-lang/feibi-mark/actions/workflows/android.yml/badge.svg)](https://github.com/quesdayita-lang/feibi-mark/actions/workflows/android.yml)
 
-> Replace `your-name` in the URLs above with your GitHub username.
 
 ![Camera](docs/screenshots/camera.png)
 
@@ -88,7 +87,7 @@ Four tabs, **auto-saved** on every change (switches write immediately, text fiel
 ## Build
 
 ```bash
-git clone https://github.com/your-name/feibi-mark.git
+git clone https://github.com/quesdayita-lang/feibi-mark.git
 cd feibi-mark
 ./gradlew assembleDebug
 ```
