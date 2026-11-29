@@ -6,6 +6,10 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -487,13 +491,22 @@ public class SettingsActivity extends Activity {
         r2.addView(cardD, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         style.addView(r2, r2lp);
 
-        // 第三行：铅印海报（新样式，整行展示，缩略图更宽才好看出排版）
-        cardE = templateThumb("铅印海报", 5);
+        // 第三行：铅印海报 + 提示语。与上面两行同尺寸，避免整行卡片把 720×486 的缩略图
+        // 按高度缩放后左右各留一大片米白空底（看着像"白板"）。
+        LinearLayout r3 = new LinearLayout(this);
+        r3.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams r3lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(118));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(112));
         r3lp.topMargin = dp(8);
-        style.addView(cardE, r3lp);
-        style.addView(note("点一下即生效，回到相机就能看到新样式。"));
+        cardE = templateThumb("铅印海报", 5);
+        LinearLayout.LayoutParams eLp = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+        eLp.rightMargin = dp(8);
+        r3.addView(cardE, eLp);
+        TextView hint = note("点一下即生效，回到相机就能看到新样式。");
+        hint.setGravity(Gravity.CENTER_VERTICAL);
+        r3.addView(hint, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        style.addView(r3, r3lp);
         contentHost.addView(style, blockParams(0));
 
         LinearLayout words = card();
@@ -1410,10 +1423,24 @@ public class SettingsActivity extends Activity {
     }
 
     private Bitmap renderStyleThumb(int styleId) {
-        int w = 720, h = 420;
+        // 比例对齐卡片内容区（452×306 ≈ 1.48），图片正好铺满，不留米白边
+        int w = 720, h = 486;
         Bitmap bm = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bm);
-        c.drawColor(0xFF2A2A2E);
+
+        // 背板做成一张暗调照片的样子：斜向渐变 + 右上微光。
+        // 纯色底会让白色水印看着像孤零零一块牌子。
+        Paint base = new Paint(Paint.ANTI_ALIAS_FLAG);
+        base.setShader(new LinearGradient(0, 0, w * 0.40f, h,
+                new int[]{0xFF3E3E46, 0xFF2A2A2F, 0xFF17171A},
+                new float[]{0f, 0.52f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, base);
+        Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+        glow.setShader(new RadialGradient(w * 0.74f, h * 0.16f, h * 0.92f,
+                new int[]{0x26FFFFFF, 0x0CFFFFFF, 0x00FFFFFF},
+                new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, glow);
+
         JSONObject punch = HotDev.punchPrefs(this);
         if (punch == null) punch = HotDev.punch();
         String chip = punch != null ? punch.optString("chip", "打卡") : "打卡";
@@ -1421,6 +1448,13 @@ public class SettingsActivity extends Activity {
         String title = punch != null ? punch.optString("title", "") : "";
         String content = punch != null ? punch.optString("content", "") : "";
         String dept = punch != null ? punch.optString("dept", "") : "";
+
+        // 预览补样例文案：三项都留空时，台账只剩一条白条、海报只剩骨架，
+        // 缩略图里就成了"白板"，看不出样式长什么样。预览只做排版演示，不影响成片。
+        if (title.trim().isEmpty()) title = "巡检记录";
+        if (content.trim().isEmpty()) content = "日常巡查";
+        if (dept.trim().isEmpty()) dept = "示例单位";
+
         // 示例地址只用于缩略图排版演示，不要写真实地点
         PunchWatermark.drawBlock(c, w, h, "示例省示例市示例区示例路88号", chip, footer, this, null, 1.0f,
                 styleId, title, content, dept, CameraPrefs.staffLine(this));
