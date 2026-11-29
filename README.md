@@ -6,7 +6,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-101013.svg)](./LICENSE)
 [![minSdk](https://img.shields.io/badge/minSdk-29%20(Android%2010)-2C3E50.svg)](#环境要求)
 [![Build](https://github.com/quesdayita-lang/feibi-mark/actions/workflows/android.yml/badge.svg)](https://github.com/quesdayita-lang/feibi-mark/actions/workflows/android.yml)
+[![Release](https://img.shields.io/github/v/release/quesdayita-lang/feibi-mark?color=8C3B2E)](https://github.com/quesdayita-lang/feibi-mark/releases/latest)
 
+**[下载 APK v1.13](https://github.com/quesdayita-lang/feibi-mark/releases/latest)** · Android 10 及以上 · 免费无广告
 
 ![相机页](docs/screenshots/camera.png)
 
